@@ -89,6 +89,7 @@ const CALLOUTS: Callout[] = [
     description:
       'Deep below the waterline sat the Grand Magazine holding 35 tons of gunpowder in copper-hooped barrels. No open flame was ever allowed inside—lanterns shone through thick glass windows from an adjoining light room.',
     funFact: 'Powder monkeys—often boys aged 10 to 14—ran cartridges up the ladders to the gun decks.',
+    engineeringNote: 'Isolated behind copper-sheathed bulkheads and thick plate glass, oil lanterns illuminated the Grand Magazine from an adjacent light room so zero sparks or open flames ever entered the powder store.',
   },
   {
     id: 'vic-44',
@@ -206,6 +207,11 @@ export const hmsVictoryScene: SceneDefinition = {
   id: 'hms-victory',
   title: 'HMS Victory',
   shortTitle: 'HMS VICTORY',
+  continent: 'europe',
+  country: 'United Kingdom',
+  categories: ['Maritime', 'Machinery'],
+  sortOrder: 3,
+  emblemSvg: `<svg viewBox="0 0 180 90" width="100%" height="90" style="display:block"><rect x="0" y="72" width="180" height="18" fill="#829fa3"/><line x1="65" y1="14" x2="65" y2="58" stroke="#6f5134" stroke-width="2"/><line x1="95" y1="8" x2="95" y2="58" stroke="#6f5134" stroke-width="2.4"/><line x1="124" y1="18" x2="124" y2="58" stroke="#6f5134" stroke-width="2"/><rect x="55" y="22" width="20" height="26" rx="3" fill="#f7f0de" stroke="#33281f" stroke-width="1"/><rect x="83" y="16" width="24" height="32" rx="3" fill="#f7f0de" stroke="#33281f" stroke-width="1"/><rect x="115" y="26" width="18" height="22" rx="3" fill="#f7f0de" stroke="#33281f" stroke-width="1"/><path d="M40 54 L144 48 L138 78 Q92 84 48 76 Z" fill="#8b6844" stroke="#33281f" stroke-width="1.5"/><line x1="48" y1="62" x2="138" y2="60" stroke="#33281f" stroke-width="1"/><line x1="50" y1="70" x2="136" y2="69" stroke="#33281f" stroke-width="1"/></svg>`,
   era: 'Age of Sail · 1805',
   location: 'Royal Navy · 104-Gun Ship of the Line',
   tagline: 'Three gun decks, billowing canvas sails, powder magazine, and oak hull cutaway.',
@@ -589,3 +595,5 @@ export const hmsVictoryScene: SceneDefinition = {
     }
   },
 };
+
+export default hmsVictoryScene;

@@ -1,5 +1,5 @@
-import React from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, Cpu, Sparkles, X } from 'lucide-react';
 import { Callout } from '../engine/types';
 
 interface CalloutCardProps {
@@ -21,6 +21,8 @@ export const CalloutCard: React.FC<CalloutCardProps> = ({
   onNextTour,
   onClose,
 }) => {
+  const [depthMode, setDepthMode] = useState<'explorer' | 'engineering'>('explorer');
+
   return (
     <aside
       className="parchment-card animate-in"
@@ -28,7 +30,7 @@ export const CalloutCard: React.FC<CalloutCardProps> = ({
         position: 'fixed',
         left: 20,
         bottom: 20,
-        width: 'min(390px, calc(100vw - 40px))',
+        width: 'min(405px, calc(100vw - 40px))',
         padding: '16px 18px',
         zIndex: 35,
       }}
@@ -102,17 +104,58 @@ export const CalloutCard: React.FC<CalloutCardProps> = ({
         {callout.subtitle}
       </p>
 
-      <p
-        style={{
-          fontFamily: 'var(--font-serif)',
-          fontSize: 15.5,
-          lineHeight: 1.48,
-          color: 'var(--ink)',
-          marginTop: 10,
-        }}
-      >
-        {callout.description}
-      </p>
+      {callout.engineeringNote && (
+        <div
+          className="segmented-control"
+          style={{ marginTop: 10, borderRadius: 6, display: 'inline-flex' }}
+        >
+          <button
+            className={depthMode === 'explorer' ? 'active' : ''}
+            onClick={() => setDepthMode('explorer')}
+            style={{ padding: '4px 10px', fontSize: 11.5 }}
+          >
+            Explorer
+          </button>
+          <button
+            className={depthMode === 'engineering' ? 'active' : ''}
+            onClick={() => setDepthMode('engineering')}
+            style={{ padding: '4px 10px', fontSize: 11.5 }}
+          >
+            <Cpu size={12} />
+            <span>Deep Engineering</span>
+          </button>
+        </div>
+      )}
+
+      {depthMode === 'engineering' && callout.engineeringNote ? (
+        <div
+          style={{
+            marginTop: 10,
+            padding: '10px 12px',
+            borderRadius: 7,
+            background: 'rgba(63, 106, 109, 0.09)',
+            border: '1px solid rgba(63, 106, 109, 0.3)',
+            fontFamily: 'var(--font-serif)',
+            fontSize: 15,
+            lineHeight: 1.46,
+            color: 'var(--ink)',
+          }}
+        >
+          {callout.engineeringNote}
+        </div>
+      ) : (
+        <p
+          style={{
+            fontFamily: 'var(--font-serif)',
+            fontSize: 15.5,
+            lineHeight: 1.48,
+            color: 'var(--ink)',
+            marginTop: 10,
+          }}
+        >
+          {callout.description}
+        </p>
+      )}
 
       <div
         style={{

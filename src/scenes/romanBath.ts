@@ -86,6 +86,7 @@ const CALLOUTS: Callout[] = [
     description:
       'The secret behind Roman central heating: the marble floor rests on dozens of short brick pillars (pilae), creating a hollow space where blazing hot air from the furnace circulates freely!',
     funFact: 'Hot exhaust gases also rose through hollow terracotta box tiles (tubuli) hidden inside the walls before venting through roof chimneys.',
+    engineeringNote: 'Exhaust gas temperatures of 200–300°C flowed horizontally through the 60 cm pilae cavity and rose via vertical tubuli flues, creating radiant floor and wall heating with natural chimney draft.',
   },
   {
     id: 'rb-54',
@@ -179,6 +180,11 @@ export const romanBathScene: SceneDefinition = {
   id: 'roman-bath',
   title: 'Roman Bath House',
   shortTitle: 'ROMAN BATH HOUSE',
+  continent: 'europe',
+  country: 'United Kingdom',
+  categories: ['Hydraulics', 'Architecture'],
+  sortOrder: 4,
+  emblemSvg: `<svg viewBox="0 0 180 90" width="100%" height="90" style="display:block"><rect x="0" y="70" width="180" height="20" fill="#a58d6f"/><rect x="6" y="40" width="44" height="8" fill="#d5c5a7" stroke="#33281f" stroke-width="1.2"/><rect x="14" y="48" width="8" height="22" fill="#cbb997" stroke="#33281f" stroke-width="1.1"/><rect x="34" y="48" width="8" height="22" fill="#cbb997" stroke="#33281f" stroke-width="1.1"/><path d="M86 42 A26 24 0 0 1 138 42 Z" fill="#c46c49" stroke="#33281f" stroke-width="1.3"/><rect x="52" y="42" width="90" height="28" fill="#e5d7bd" stroke="#33281f" stroke-width="1.3"/><rect x="86" y="70" width="60" height="14" fill="#4a382d" stroke="#33281f" stroke-width="1.2"/><path d="M138 82 Q144 68 152 82 Z" fill="#e57a2e"/><rect x="92" y="64" width="38" height="6" fill="#7eb7bd"/></svg>`,
   era: 'Roman Britain · c. 120 AD',
   location: 'Aquae Sulis (Bath)',
   tagline: 'Aqueduct cisterns, domed steaming pools, and the hypocaust underfloor heating system.',
@@ -493,3 +499,5 @@ export const romanBathScene: SceneDefinition = {
     }
   },
 };
+
+export default romanBathScene;

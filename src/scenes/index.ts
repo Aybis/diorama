@@ -1,19 +1,15 @@
-import { SceneDefinition, SceneId } from '../engine/types';
-import { colosseumScene } from './colosseum';
-import { hmsVictoryScene } from './hmsVictory';
-import { romanBathScene } from './romanBath';
-import { towerBridgeScene } from './towerBridge';
+import { SceneDefinition } from '../engine/types';
 
-export const SCENES: SceneDefinition[] = [
-  towerBridgeScene,
-  colosseumScene,
-  hmsVictoryScene,
-  romanBathScene,
-];
+const modules = import.meta.glob('./*.ts', { eager: true }) as Record<
+  string,
+  { default?: SceneDefinition }
+>;
 
-export const SCENE_MAP: Record<SceneId, SceneDefinition> = {
-  'tower-bridge': towerBridgeScene,
-  colosseum: colosseumScene,
-  'hms-victory': hmsVictoryScene,
-  'roman-bath': romanBathScene,
-};
+export const SCENES: SceneDefinition[] = Object.entries(modules)
+  .filter(([path, mod]) => path !== './index.ts' && mod.default)
+  .map(([, mod]) => mod.default!)
+  .sort((a, b) => (a.sortOrder ?? 100) - (b.sortOrder ?? 100) || a.title.localeCompare(b.title));
+
+export const SCENE_MAP: Record<string, SceneDefinition> = Object.fromEntries(
+  SCENES.map((s) => [s.id, s])
+);

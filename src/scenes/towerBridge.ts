@@ -134,6 +134,7 @@ const CALLOUTS: Callout[] = [
     description:
       'Hidden deep inside each granite pier below river level sits a vast waterproof chamber. When a bascule leaf swings upward, its 420-ton iron and lead counterweight swings down into this pit.',
     funFact: 'Because the leaves are so perfectly balanced, the hydraulic pinion gears need surprisingly little force to lift 1,100 tons of roadway.',
+    engineeringNote: 'Each bascule leaf weighs ~1,100 tons; ~420 tons of iron and lead ballast sits at the short tail radius so the center of gravity aligns closely with the 21-inch solid steel trunnion axle.',
   },
   {
     id: 'tb-11',
@@ -833,6 +834,11 @@ export const towerBridgeScene: SceneDefinition = {
   id: 'tower-bridge',
   title: 'Tower Bridge',
   shortTitle: 'TOWER BRIDGE',
+  continent: 'europe',
+  country: 'United Kingdom',
+  categories: ['Hydraulics', 'Architecture'],
+  sortOrder: 1,
+  emblemSvg: `<svg viewBox="0 0 180 90" width="100%" height="90" style="display:block"><rect x="0" y="72" width="180" height="18" fill="#a8bab4"/><line x1="0" y1="72" x2="180" y2="72" stroke="#33281f" stroke-width="1.2"/><path d="M0 64 Q22 58 46 34" fill="none" stroke="#5c4e41" stroke-width="2.2"/><path d="M180 64 Q158 58 134 34" fill="none" stroke="#5c4e41" stroke-width="2.2"/><rect x="58" y="34" width="64" height="8" fill="#d8cbb2" stroke="#33281f" stroke-width="1.2"/><line x1="60" y1="65" x2="84" y2="47" stroke="#6f5b48" stroke-width="3.5"/><line x1="120" y1="65" x2="96" y2="47" stroke="#6f5b48" stroke-width="3.5"/><rect x="44" y="24" width="18" height="58" fill="#d5c7ad" stroke="#33281f" stroke-width="1.4"/><polygon points="42,24 53,10 64,24" fill="#7c8785" stroke="#33281f" stroke-width="1.3"/><rect x="118" y="24" width="18" height="58" fill="#d5c7ad" stroke="#33281f" stroke-width="1.4"/><polygon points="116,24 127,10 138,24" fill="#7c8785" stroke="#33281f" stroke-width="1.3"/></svg>`,
   era: 'Victorian Era · 1894',
   location: 'River Thames, London',
   tagline: 'Steam-hydraulic bascules, high-level walkways, and hidden counterweight pits.',
@@ -1250,3 +1256,5 @@ export const towerBridgeScene: SceneDefinition = {
     }
   },
 };
+
+export default towerBridgeScene;

@@ -79,6 +79,7 @@ const CALLOUTS: Callout[] = [
     description:
       'Deep beneath the arena, teams of stagehands turned vertical wooden capstans, winding hemp ropes over bronze pulleys to hoist heavy timber cages straight up into the sunlight.',
     funFact: 'Archaeologists counted at least 28 synchronized wooden lifts operating in the underground hypogeum.',
+    engineeringNote: 'Four-man vertical capstans wound hemp ropes over bronze sheaves with counterweight cages to accelerate vertical ascent through hinged timber trapdoors in seconds.',
   },
   {
     id: 'col-52',
@@ -213,6 +214,11 @@ export const colosseumScene: SceneDefinition = {
   id: 'colosseum',
   title: 'The Colosseum',
   shortTitle: 'THE COLOSSEUM',
+  continent: 'europe',
+  country: 'Italy',
+  categories: ['Architecture', 'Machinery'],
+  sortOrder: 2,
+  emblemSvg: `<svg viewBox="0 0 180 90" width="100%" height="90" style="display:block"><rect x="0" y="68" width="180" height="22" fill="#a88d6c"/><rect x="22" y="20" width="34" height="48" fill="#dfd0b4" stroke="#33281f" stroke-width="1.4"/><rect x="124" y="20" width="34" height="48" fill="#dfd0b4" stroke="#33281f" stroke-width="1.4"/><polygon points="56,28 74,64 106,64 124,28" fill="#e8dcc4" stroke="#33281f" stroke-width="1.2"/><rect x="64" y="68" width="52" height="17" fill="#6f5a46" stroke="#33281f" stroke-width="1.2"/><rect x="83" y="54" width="14" height="22" fill="#b48a53" stroke="#33281f" stroke-width="1.1"/><path d="M35 16 Q60 24 80 20" fill="none" stroke="#33281f" stroke-width="2"/><path d="M145 16 Q120 24 100 20" fill="none" stroke="#33281f" stroke-width="2"/></svg>`,
   era: 'Imperial Rome · 80 AD',
   location: 'Rome, Italy',
   tagline: 'Underground hypogeum lifts, capstan winches, and the retractable velarium awning.',
@@ -644,3 +650,5 @@ export const colosseumScene: SceneDefinition = {
     }
   },
 };
+
+export default colosseumScene;

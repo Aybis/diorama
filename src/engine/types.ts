@@ -1,4 +1,36 @@
-export type SceneId = 'tower-bridge' | 'colosseum' | 'hms-victory' | 'roman-bath';
+export type SceneId = string;
+
+export type ContinentId =
+  | 'asia'
+  | 'europe'
+  | 'africa'
+  | 'north-america'
+  | 'south-america'
+  | 'oceania'
+  | 'antarctica'
+  | 'frontiers';
+
+export const CONTINENT_ORDER: ContinentId[] = [
+  'asia',
+  'europe',
+  'africa',
+  'north-america',
+  'south-america',
+  'oceania',
+  'antarctica',
+  'frontiers',
+];
+
+export const CONTINENT_LABELS: Record<ContinentId, string> = {
+  asia: 'Asia',
+  europe: 'Europe',
+  africa: 'Africa',
+  'north-america': 'North & Central America',
+  'south-america': 'South America',
+  oceania: 'Oceania',
+  antarctica: 'Antarctica',
+  frontiers: 'Beyond Earth',
+};
 
 export interface Camera {
   x: number;
@@ -37,6 +69,7 @@ export interface Callout {
   y: number;
   description: string;
   funFact: string;
+  engineeringNote?: string;
   tourZoom?: number;
 }
 
@@ -52,6 +85,11 @@ export interface SceneDefinition {
   id: SceneId;
   title: string;
   shortTitle: string;
+  continent: ContinentId;
+  country: string;
+  categories: string[];
+  sortOrder?: number;
+  emblemSvg?: string;
   era: string;
   location: string;
   tagline: string;

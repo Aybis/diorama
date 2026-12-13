@@ -9,14 +9,29 @@ import { soundEngine } from './engine/sound';
 import { Callout, Person, SceneId } from './engine/types';
 import { SCENE_MAP, SCENES } from './scenes';
 
+function getInitialSceneId(): SceneId {
+  if (typeof window !== 'undefined') {
+    const param = new URLSearchParams(window.location.search).get('scene');
+    if (param && SCENE_MAP[param]) return param;
+  }
+  return SCENES[0]?.id ?? 'tower-bridge';
+}
+
+function getInitialHideHint(): boolean {
+  if (typeof window !== 'undefined') {
+    return new URLSearchParams(window.location.search).get('hideHint') === '1';
+  }
+  return false;
+}
+
 export const App: React.FC = () => {
-  const [sceneId, setSceneId] = useState<SceneId>('tower-bridge');
+  const [sceneId, setSceneId] = useState<SceneId>(getInitialSceneId);
   const [showLabels, setShowLabels] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [hintVisible, setHintVisible] = useState(true);
+  const [hintVisible, setHintVisible] = useState(() => !getInitialHideHint());
 
   const [selectedCallout, setSelectedCallout] = useState<Callout | null>(null);
   const [tourActive, setTourActive] = useState(false);
@@ -46,6 +61,11 @@ export const App: React.FC = () => {
     setTourIndex(0);
     setFollowedPersonId(null);
     setHintVisible(true);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('scene', nextId);
+      window.history.replaceState({}, '', url.toString());
+    }
   }, []);
 
   const flyToCallout = useCallback((c: Callout) => {
