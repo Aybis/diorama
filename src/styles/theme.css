@@ -1,0 +1,158 @@
+:root {
+  --paper-bg: #f5efe2;
+  --paper-card: #fbf7ee;
+  --paper-card-hover: #f3ead8;
+  --ink: #2b231c;
+  --ink-muted: #66594c;
+  --ink-soft: #8d7f6e;
+  --border-ink: rgba(59, 46, 35, 0.28);
+  --border-strong: rgba(59, 46, 35, 0.55);
+  --accent-dark: #382c23;
+  --accent-amber: #b87333;
+  --accent-teal: #3f6a6d;
+  --accent-crimson: #9e3d32;
+  --shadow-paper: 0 6px 24px rgba(43, 35, 28, 0.14), 0 1px 3px rgba(43, 35, 28, 0.12);
+  --shadow-soft: 0 2px 10px rgba(43, 35, 28, 0.1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.parchment-pill {
+  background: rgba(251, 247, 238, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+}
+
+.parchment-card {
+  background: rgba(251, 247, 238, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-paper);
+  color: var(--ink);
+}
+
+.btn-parchment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(251, 247, 238, 0.94);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.btn-parchment:hover {
+  background: var(--paper-card-hover);
+}
+
+.btn-parchment:active {
+  transform: translateY(1px);
+}
+
+.btn-parchment.active {
+  background: var(--accent-dark);
+  color: #fbf7ee;
+  border-color: var(--accent-dark);
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  background: rgba(251, 247, 238, 0.94);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.segmented-control button {
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-right: 1px solid var(--border-ink);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmented-control button:last-child {
+  border-right: none;
+}
+
+.segmented-control button:hover {
+  background: var(--paper-card-hover);
+}
+
+.segmented-control button.active {
+  background: var(--accent-dark);
+  color: #fbf7ee;
+}
+
+/* Custom subtle scrollbars for cards & gallery */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 46, 35, 0.25);
+  border-radius: 3px;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInSlide 0.2s ease-out forwards;
+}
